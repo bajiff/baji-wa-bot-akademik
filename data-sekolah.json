@@ -1,18 +1,30 @@
 {
   "identitas_sekolah": {
-    "nama_resmi": "SMA Negeri 1 Baji Ajalah",
+    "nama": "SMA Negeri 1 Baji Ajalah",
     "npsn": "20260207",
-    "akreditasi": "A (Unggul) - Nilai 98",
-    "alamat": "Jl. Pendidikan No. 123, Kelurahan Baji Ajalah, Kota Baji Ajalah, Jawa Barat",
+    "akreditasi": "A (Unggul) - Nilai 100",
+    "alamat": "Jl. Baji Ajalah No. 404, Kelurahan Baji Ajalah, Kota Baji Ajalah, Jawa Barat",
     "kepala_sekolah": "Dr. H. Budi Santoso, M.Pd.",
     "moto": "Berilmu, Beriman, dan Berteknologi"
   },
   "statistik": {
     "total_siswa": 970,
     "detail_siswa": {
-      "kelas_10": { "laki_laki": 150, "perempuan": 170, "total": 320 },
-      "kelas_11": { "laki_laki": 145, "perempuan": 180, "total": 325 },
-      "kelas_12": { "laki_laki": 155, "perempuan": 170, "total": 325 }
+      "kelas_10": {
+        "laki_laki": 150, 
+        "perempuan": 170, 
+        "total": 320 
+      },
+      "kelas_11": { 
+        "laki_laki": 145,
+        "perempuan": 180, 
+        "total": 325 
+      },
+      "kelas_12": {
+        "laki_laki": 155,
+        "perempuan": 170, 
+        "total": 325 
+      }
     },
     "total_guru": 58,
     "detail_guru": {
@@ -24,13 +36,329 @@
     "petugas_keamanan": 4,
     "petugas_kebersihan": 6
   },
-  "faq_populer": {
-    "biaya_masuk": "Biaya pendaftaran gratis, namun ada uang seragam sebesar Rp 1.500.000 (Laki-laki) dan Rp 1.600.000 (Perempuan).",
-    "jarak_zonasi": "Tahun lalu, jarak terjauh yang diterima jalur zonasi adalah 1.2 KM dari sekolah.",
-    "nilai_rata_rata": "Rata-rata nilai rapor untuk jalur prestasi tahun lalu adalah 85.00."
+  "akademik": {
+    "jam_belajar": {
+      "senin_kamis": "07.00 - 15.00 WIB (Upacara)",
+      "jumat": "07.00 - 15.30 WIB (Sholat Jumat)",
+      "sabtu": "Libur (Khusus Ekskul)"
+    },
+    "peminatan": [
+      "MIPA (Matematika & Ilmu Pengetahuan Alam)", 
+      "IPS (Ilmu Pengetahuan Sosial)"
+    ],
+    "kalender_penting": {
+      "ujian_tengah_semester": "10 - 15 Maret 2026",
+      "ujian_akhir_semester": "20 - 30 Mei 2026",
+      "pembagian_rapor": "20 Juni 2026",
+      "libur_semester": "21 Juni - 10 Juli 2026"
+    }
+  },
+  "ppdb": {
+      "alur_pendaftaran": {
+        "persiapan_dokumen": [
+            "Kartu Keluarga", 
+            "Akta Kelahiran", 
+            "Ijazah/SKL", 
+            "Rapor Semester 1-5"
+          ],
+        "akses_web_ppdb": "https://sman-1-baji-ajalah.sch.id",
+        "pendaftaran_dan_pengisian_data":{
+
+          "jalur":[
+            "Pindahan",
+            "Zonasi",
+            "Afirmasi",
+            "Prestasi",
+            "Klan"
+          ],
+          "syarat_pindah_masuk": [
+            "Surat pindah dari sekolah asal",
+            "Rapor lengkap",
+            "Surat kelakuan baik",
+            "Validasi NISN"
+          ],
+          "syarat_legalisir": "Bawa Ijazah Asli + Fotokopi maksimal 5 lembar",
+          "nisn":"Isi NISN siswa, (contoh: 0091913711)",
+          "sekolah_asal": "Isi nama sekolah siswa, (contoh: SMPN 1 Mekikun)",
+          "biodata": {
+            "namalengkap": "Contoh 'Baji'", "tempat_dan_tanggal_lahir":"Cirebon, 1 Januari 2000",
+            "alamat": "Ds. Suranenggala, Kec.Suranenggala, Kab. Cirebon", "jenis_kelamin":["L","P"],
+            "agama": [
+              "Islam",
+              "Protestan", 
+              "Katolik", 
+              "Hindu", 
+              "Buddha", 
+              "Khonghucu"
+            ], 
+            "no_whatsapp":"Contoh 08123456780", 
+            "email":"Contoh baji@gmail.com"
+          },
+          "unggah_dokumen":{
+            "Kartu Keluarga (KK)": true, 
+            "Akta Kelahiran": true, 
+            "Ijazah/SKL": true,
+            "Rapor semester 1-5": true,
+            "nilai_rata_rata": "Rata-rata nilai rapor untuk jalur prestasi tahun lalu adalah 85.00"
+          }
+        }
+      },
+      "biaya": {
+        "pendaftaran":"Gratis",
+        "uang_pangkal":"Gratis",
+        "spp": "Gratis",
+        "bpp": "Gratis",
+        "buku":"Gratis",
+        "seragam": {
+          "laki_laki": "Gratis",
+          "perempuan": "Gratis"
+        },
+        "transportasi":"Gratis",
+        "sarapan":"Gratis",
+        "extrakulikuler":"Gratis"
+      },
+      "fasilitas": {
+        "data": [
+            {
+              "id": "F001",
+              "kategori": "Ruang Belajar",
+              "nama_fasilitas": "White Room",
+              "jumlah": 1,
+              "kondisi": "Baik",
+              "kapasitas": 36,
+              "inventaris": ["Meja Siswa", "Kursi Siswa", "Papan Tulis Whiteboard", "AC", "Proyektor"]
+            },
+            {
+              "id": "F002",
+              "kategori": "Laboratorium",
+              "nama_fasilitas": "Laboratorium Komputer",
+              "jumlah": 2,
+              "kondisi": "Baik",
+              "kapasitas": 40,
+              "inventaris": ["PC Desktop", "Server", "Switch Hub", "Meja Komputer", "Kursi Lab"]
+            },
+            {
+              "id": "F003",
+              "kategori": "Olahraga",
+              "nama_fasilitas": "Lapangan Basket",
+              "jumlah": 1,
+              "kondisi": "Baik",
+              "kapasitas": 100,
+              "inventaris": ["Ring Basket", "Garis Lapangan"]
+            },
+            {
+              "id": "F004",
+              "kategori": "Penunjang",
+              "nama_fasilitas": "Perpustakaan",
+              "jumlah": 1,
+              "kondisi": "Sangat Baik",
+              "kapasitas": 50,
+              "inventaris": ["Rak Buku", "Meja Baca", "Komputer Katalog", "Sofa"]
+            },
+            {
+              "id": "F005",
+              "kategori": "Rest Area",
+              "nama_fasilitas": "Kantin Baji Barokah",
+              "jumlah": 1,
+              "kondisi": "Baik",
+              "kapasitas": 1000,
+              "inventaris": ["Meja", "Kursi", "Wastafle", "AC", "Billiard"
+              ]
+            }
+          ]
+        }
+      },
+  "ekstrakurikuler": {
+    "wajib": "Pramuka (Setiap Rabu, 15.30 - 17.00)",
+    "olahraga": [
+      "Boxing",
+      "Lempar Lembing",
+      "Deadlift",
+      "Parkour",
+      "Kalistenik",
+      "Basket", 
+      "Futsal", 
+      "Voli", 
+      "Badminton", 
+      "Karate", 
+      "Silat"
+    ],
+    "seni": [
+      "Paduan Suara", 
+      "Tari Tradisional", 
+      "Teater", 
+      "Marching Band"
+    ],
+    "akademik": [
+      "KIR (Karya Ilmiah Remaja)", 
+      "English Club", 
+      "Robotik", 
+      "Jurnalistik",
+      "Programming"
+    ],
+    "keagamaan": [
+      "Rohis (Islam)",
+      "Rokris (Kristen)"
+    ]
+  },
+  "beasiswa": {
+    "total_penerima_tahun_2025": 45,
+    "program_beasiswa": [
+      {
+        "id": "B001",
+        "nama": "Beasiswa Prestasi Akademik",
+        "penyedia": "Yayasan Pendidikan Baji Ajalah",
+        "kriteria": {
+          "minimal_nilai_rata_rata": 85,
+          "kelas": ["10", "11", "12"],
+          "peminatan": ["MIPA", "IPS"]
+        },
+        "bentuk_bantuan": [
+          "Bebas SPP selama 1 tahun",
+          "Uang saku bulanan Rp 500.000",
+          "Buku pelajaran gratis"
+        ],
+        "masa_berlaku": "1 tahun ajaran",
+        "kuota": 15,
+        "deadline_pendaftaran": "15 Agustus 2026"
+      },
+      {
+        "id": "B002",
+        "nama": "Beasiswa Untuk Siswa Berprestasi Olahraga",
+        "penyedia": "Dinas Pemuda dan Olahraga Kota",
+        "kriteria": {
+          "minimal_prestasi": "Juara 1 tingkat kota/kabupaten",
+          "bidang_olahraga": ["Basket", "Futsal", "Voli", "Karate", "Silat"],
+          "aktif_di_ekskul": true
+        },
+        "bentuk_bantuan": [
+          "Bebas biaya ekskul",
+          "Seragam olahraga",
+          "Pelatihan khusus",
+          "Uang saku Rp 300.000/bulan"
+        ],
+        "masa_berlaku": "1 tahun",
+        "kuota": 10,
+        "deadline_pendaftaran": "30 Juli 2026"
+      },
+      {
+        "id": "B003",
+        "nama": "Beasiswa Yatim Piatu dan Dhuafa",
+        "penyedia": "Baznas Kota Baji Ajalah",
+        "kriteria": {
+          "status": ["Yatim", "Piatu", "Yatim Piatu", "Keluarga Tidak Mampu"],
+          "rekomendasi": ["Surat dari kelurahan", "Surat dari sekolah sebelumnya"],
+          "nilai_minimal": 75
+        },
+        "bentuk_bantuan": [
+          "Bebas semua biaya sekolah",
+          "Seragam lengkap (3 stel)",
+          "Alat tulis semesteran",
+          "Bantuan transportasi Rp 200.000/bulan"
+        ],
+        "masa_berlaku": "Sampai lulus",
+        "kuota": 20,
+        "deadline_pendaftaran": "Buka sepanjang tahun"
+      },
+      {
+        "id": "B004",
+        "nama": "Beasiswa KIP (Kartu Indonesia Pintar)",
+        "penyedia": "Kementerian Pendidikan dan Kebudayaan",
+        "kriteria": {
+          "penerima_KIP": true,
+          "surat_keterangan_tidak_mampu": true,
+          "terdaftar_dalam_DTKS": true
+        },
+        "bentuk_bantuan": ["Tunai Rp 1.000.000 per semester"],
+        "masa_berlaku": "Sampai lulus",
+        "kuota": "Tidak terbatas (sesuai kuota nasional)",
+        "deadline_pendaftaran": "Mengikuti jadwal pusat"
+      },
+      {
+        "id": "B005",
+        "nama": "Beasiswa Seni dan Budaya",
+        "penyedia": "Dinas Kebudayaan dan Pariwisata",
+        "kriteria": {
+          "bidang_seni": ["Paduan Suara", "Tari Tradisional", "Teater", "Marching Band"],
+          "minimal_prestasi": "Juara 2 tingkat provinsi",
+          "komitmen_mengikuti_lomba": true
+        },
+        "bentuk_bantuan": [
+          "Bebas biaya ekskul seni",
+          "Kostum dan alat seni",
+          "Pelatihan dengan mentor profesional",
+          "Uang saku Rp 400.000/bulan"
+        ],
+        "masa_berlaku": "1 tahun",
+        "kuota": 8,
+        "deadline_pendaftaran": "10 September 2026"
+      }
+    ],
+    "prosedur_pendaftaran": [
+      "Mengambil formulir di ruang BK",
+      "Mengisi formulir dan melengkapi persyaratan",
+      "Wawancara dengan tim seleksi",
+      "Pengumuman penerima beasiswa",
+      "Penandatanganan kontrak beasiswa"
+    ],
+    "kontak_beasiswa": {
+      "koordinator": "Ibu Sari Dewi, M.Pd.",
+      "telepon": "0812-3456-7890",
+      "email": "beasiswa@sman1bajiajalah.sch.id",
+      "ruangan": "Ruang BK Lantai 2"
+    },
+    "catatan_penting": [
+      "Siswa hanya boleh menerima maksimal 1 jenis beasiswa",
+      "Beasiswa dapat dicabut jika nilai akademik turun drastis",
+      "Penerima beasiswa wajib mengikuti program mentoring",
+      "Laporan perkembangan akademik wajib diserahkan setiap semester",
+      "Siswa wajib mengikuti salah satu ekstrakurikuler"
+    ]
+  },
+  "prestasi_sekolah": [
+    {
+      "tahun": 2025,
+      "peringkat": "Juara 1",
+      "kategori": "Olimpiade Sains Nasional",
+      "deskripsi": "Tim MIPA meraih medali emas di tingkat provinsi"
+    },
+    {
+      "tahun": 2025,
+      "peringkat": "Juara 1",
+      "kategori": "Festival & Lomba Seni Siswa (FLS2N)",
+      "deskripsi": "Siswa meraih medali emas kategori Menyanyi Solo tingkat Nasional"
+    },
+    {
+      "tahun": 2025,
+      "peringkat": "Juara 2",
+      "kategori": "Lomba Karya Ilmiah Remaja (LKIR)",
+      "deskripsi": "Inovasi pemanfaatan limbah plastik menjadi bahan bakar alternatif"
+    },
+    {
+      "tahun": 2024,
+      "peringkat": "Juara 2",
+      "kategori": "Lomba Debat Bahasa Inggris",
+      "deskripsi": "Siswa kelas 11 berhasil menjadi runner-up nasional"
+    },
+    {
+      "tahun": 2024,
+      "peringkat": "Juara 1",
+      "kategori": "Kompetisi Robotika Nasional",
+      "deskripsi": "Tim robotika sekolah berhasil menjuarai kategori Maze Solving Robot"
+    },
+    {
+      "tahun": 2024,
+      "peringkat": "Juara 3",
+      "kategori": "Lomba Cerdas Cermat Pilar Bangsa",
+      "deskripsi": "Delegasi sekolah meraih posisi ketiga dalam pemahaman wawasan kebangsaan"
+    }
+  ],
+  "faq": {
+    "jarak_zonasi": "Tahun lalu, jarak terjauh yang diterima jalur zonasi adalah 1.2 KM dari sekolah."
   },
   "kontak_penting": {
-    "satpam": "Pak Pauki (Pos Depan)",
-    "kantin": "Buka jam 07.00 - 15.00 (Istirahat 1)"
+    "satpam": "Pak Pauki (0888-1111-2222)",
+    "bk": "Bu Meliky (0812-0000-0000)",
+    "tu": "Pak Cholam (0855-1234-4321)"
   }
 }

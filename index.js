@@ -131,10 +131,9 @@ client.on('ready', () => {
 
 // Event: Pesan Masuk
 client.on('message', async msg => {
-    // Abaikan pesan status broadcast
+    // Abaikan broadcast
     if (msg.body === 'status@broadcast') return;
 
-    // Start Timer
     const startTime = Date.now();
     console.log(`[USER] ${msg.from}: ${msg.body}`);
 
@@ -142,50 +141,45 @@ client.on('message', async msg => {
         const chat = await msg.getChat();
         await chat.sendStateTyping();
 
-        // 1. BACA DATABASE TERBARU
-        const dynamicData = getSchoolData();
+        // 1. BACA FULL DATABASE
+        // Kita ambil seluruh objek JSON
+        const fullSchoolData = getSchoolData(); 
         
-        // 2. MASUKKAN DATA KE OTAK BOT (Context Injection)
-        // Kita tempelkan isi JSON ke dalam prompt
+        // Konversi JSON object jadi String agar bisa dibaca AI
+        const dataString = JSON.stringify(fullSchoolData, null, 2);
+
+        // 2. PROMPT REKAYASA (CONTEXT INJECTION)
+        // Kita masukkan seluruh "Buku Pintar" sekolah ke otak bot
         const prompt = `
         ${SYSTEM_INSTRUCTION}
 
-        === DATA SEKOLAH TERKINI (UPDATE REALTIME) ===
-        Informasi Sekolah: 
-        ${dynamicData.identitas_sekolah.nama_resmi}
-        NPSN: ${dynamicData.identitas_sekolah.npsn}
-        Akreditasi: ${dynamicData.identitas_sekolah.akreditasi}
-        Alamat: ${dynamicData.identitas_sekolah.alamat}
-        
-        Total Siswa: ${dynamicData.statistik.total_siswa}
-        - Laki-laki: ${dynamicData.statistik.jumlah_siswa_laki}
-        - Perempuan: ${dynamicData.statistik.jumlah_siswa_perempuan}
-        
-        Guru:
-        - PNS: ${dynamicData.statistik.detail_guru.pns}
-        - PPPK: ${dynamicData.statistik.detail_guru.pns}
-        - Honorer: ${dynamicData.statistik.detail_guru.honorer}
-        
-        Info PPDB & FAQ:
-        - Biaya: ${dynamicData.faq_populer.biaya_masuk}
-        - Zonasi: ${dynamicData.faq_populer.jarak_zonasi}
-        ==============================================
+        === SUMBER DATA UTAMA (DATABASE SEKOLAH) ===
+        Gunakan data JSON di bawah ini sebagai SATU-SATUNYA sumber kebenaran.
+        Jika jawaban ada di dalam JSON ini, jawablah sesuai data tersebut.
+        Jika data tidak ditemukan di JSON, arahkan user ke Tata Usaha.
 
-        User bertanya: "${msg.body}"
-        Jawab:`;
+        ${dataString}
+        ============================================
 
+        PERTANYAAN USER: "${msg.body}"
+        
+        JAWABAN ANDA (Gunakan format WhatsApp yang rapi):`;
+
+        // Generate
         const result = await model.generateContent(prompt);
         const response = await result.response;
         const text = response.text();
 
+        // Reply & Log
         await msg.reply(text);
-
         const endTime = Date.now();
         logResearchData(msg.body, text, endTime - startTime);
-        console.log(`[BOT] ${text} (${endTime - startTime}ms)`);
+        
+        console.log(`[BOT] Terkirim. Durasi: ${endTime - startTime}ms`);
 
     } catch (error) {
         console.error('[ERROR]', error);
+        await msg.reply("Maaf, sistem sedang sibuk (Database Error).");
     }
 });
 
