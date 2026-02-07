@@ -1,12 +1,28 @@
 {
+  "identitas_sekolah": {
+    "nama_resmi": "SMA Negeri 1 Baji Ajalah",
+    "npsn": "20260207",
+    "akreditasi": "A (Unggul) - Nilai 98",
+    "alamat": "Jl. Pendidikan No. 123, Kelurahan Baji Ajalah, Kota Baji Ajalah, Jawa Barat",
+    "kepala_sekolah": "Dr. H. Budi Santoso, M.Pd.",
+    "moto": "Berilmu, Beriman, dan Berteknologi"
+  },
   "statistik": {
-    "jumlah_siswa_laki": 450,
-    "jumlah_siswa_perempuan": 520,
     "total_siswa": 970,
-    "jumlah_guru_pns": 35,
-    "jumlah_guru_honorer": 15,
-    "total_guru": 50,
-    "jumlah_kelas": 28
+    "detail_siswa": {
+      "kelas_10": { "laki_laki": 150, "perempuan": 170, "total": 320 },
+      "kelas_11": { "laki_laki": 145, "perempuan": 180, "total": 325 },
+      "kelas_12": { "laki_laki": 155, "perempuan": 170, "total": 325 }
+    },
+    "total_guru": 58,
+    "detail_guru": {
+      "pns": 40,
+      "pppk": 10,
+      "honorer": 8
+    },
+    "staff_tata_usaha": 12,
+    "petugas_keamanan": 4,
+    "petugas_kebersihan": 6
   },
   "faq_populer": {
     "biaya_masuk": "Biaya pendaftaran gratis, namun ada uang seragam sebesar Rp 1.500.000 (Laki-laki) dan Rp 1.600.000 (Perempuan).",

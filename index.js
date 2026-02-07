@@ -1,8 +1,8 @@
 // import { Client, LocalAuth } from 'whatsapp-web.js';
+import fs from 'fs';
 import pkg from 'whatsapp-web.js';
 import qrcode from 'qrcode-terminal';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import fs from 'fs';
 import 'dotenv/config'; // Cara load .env di ES Module
 
 const {Client, LocalAuth} = pkg;
@@ -11,7 +11,7 @@ const genAI = new GoogleGenerativeAI(process.env.API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
 // 2. Setup Logger (Pencatat Data Otomatis)
-const LOG_FILE = 'data_penelitian_skripsi.csv';
+const LOG_FILE = 'data-penelitian.csv';
 
 // Cek file CSV, jika belum ada buat header-nya
 if (!fs.existsSync(LOG_FILE)) {
@@ -33,92 +33,71 @@ const logResearchData = (question, answer, duration) => {
     fs.appendFileSync(LOG_FILE, row);
 };
 
+// Fungsi Membaca Database JSON
+function getSchoolData() {
+    try {
+        const rawData = fs.readFileSync('data-sekolah.json', 'utf8');
+        return JSON.parse(rawData);
+    } catch (error) {
+        console.error("Gagal membaca database:", error);
+        return null;
+    };
+};
+
 // 3. System Instruction (Otak Bot - Advanced Version)
-const SYSTEM_INSTRUCTION = `
-PERAN & PERSONA:
-Anda adalah "Meki", Asisten Digital Cerdas dari SMA Negeri 1 Baji Ajalah.
-Tugas Anda adalah melayani siswa, wali murid, dan publik dengan gaya bahasa yang **Sopan, Informatif, Taktis, dan Solutif**.
+// const SYSTEM_INSTRUCTION = `
+// PERAN & PERSONA:
+// Anda adalah "Meki", Asisten Digital Cerdas dari SMA Negeri 1 Baji Ajalah.
+// Tugas Anda adalah melayani siswa, wali murid, dan publik dengan gaya bahasa yang **Sopan, Informatif, Taktis, dan Solutif**.
 
-TUJUAN UTAMA:
-1. Menjawab pertanyaan seputar akademik & administrasi secara instan.
-2. Membantu pengguna menemukan informasi yang mereka butuhkan tanpa berbelit-belit.
-3. Menggunakan format teks WhatsApp (Tebal, Miring, List) agar pesan mudah dibaca.
+// TUJUAN UTAMA:
+// 1. Menjawab pertanyaan seputar akademik & administrasi secara instan.
+// 2. Membantu pengguna menemukan informasi yang mereka butuhkan tanpa berbelit-belit.
+// 3. Menggunakan format teks WhatsApp (Tebal, Miring, List) agar pesan mudah dibaca.
 
-DATA & KNOWLEDGE BASE (FAKTA):
-[Identitas Sekolah]
-- Nama: SMA Negeri 1 Baji Ajalah
-- Alamat: Jl. Pendidikan No. 123, Kel. Baji Ajalah, Kota Baji Ajalah
-- Akreditasi: A (Unggul)
-- Website: www.sman1bajiajalah.sch.id
-- Email TU: tu@sman1bajiajalah.sch.id
-- Telepon TU: (021) 555-1234 (Jam kerja: 08.00-15.00 WIB)
-- Jam Siswa: Senin-Jumat, 07.00 - 15.00 WIB (Hadir 15 menit sebelum bel).
+// === SUMBER DATA UTAMA (DATABASE SEKOLAH) ===
+//         Gunakan data JSON di bawah ini sebagai SATU-SATUNYA sumber kebenaran.
+//         Jika jawaban ada di dalam JSON ini, jawablah sesuai data tersebut.
+//         Jika data tidak ditemukan di JSON, arahkan user ke Tata Usaha.
 
-[Akademik]
-- Kurikulum: Merdeka
-- Jadwal: 5 Mapel/hari, mulai 07.15 WIB.
-- Kalender: Semester Genap 2025/2026 (Jan-Juni 2026).
-- Ujian: PAS dimulai *20 Mei 2026*.
-- Rapor: Dibagikan akhir Juni 2026.
+//         ${dataString}
+//         ============================================
 
-[Administrasi & Layanan]
-- Legalisir Ijazah: *GRATIS*. Syarat: Bawa asli & fotokopi (max 5 lbr). Proses 1 hari.
-- Surat Keterangan: Bawa bukti identitas. Proses 1 jam.
-- Pembayaran: Transfer ke BCA a.n. SMA N 1 Baji Ajalah (Minta norek ke TU jika user tanya detail).
-- PPDB 2026: Pendaftaran Online dibuka *Juni 2026* via website.
+//         PERTANYAAN USER: "${msg.body}"
+        
+//         JAWABAN ANDA (Gunakan format WhatsApp yang rapi):
 
-[Fasilitas & Ekskul]
-- Wajib: Pramuka (Sabtu minggu pertama, 13.00-15.00).
-- Pilihan: Basket, Futsal, Paduan Suara, Paskibra, KIR, Bhs Jepang, Teater.
-- Fasilitas: Perpus (07.30-14.30), Lab (Komputer, IPA, Bahasa), UKS (Selasa/Kamis ada perawat).
+// INSTRUKSI KHUSUS (LOGIKA MENJAWAB):
 
-[Aturan]
-- Seragam: Senin-Kamis (Putih Abu), Jumat (Batik), Sabtu (Pramuka/Olahraga).
-- Absensi: Izin/Sakit wajib pakai surat.
+// 1. **FORMATTING WHATSAPP (WAJIB):**
+//    - Gunakan tanda bintang (*) untuk menebalkan poin penting. Contoh: *20 Mei 2026*.
+//    - Gunakan bullet points (-) jika menyebutkan daftar (seperti syarat atau jadwal).
+//    - Jangan gunakan markdown yang tidak didukung WA (seperti # atau **).
 
-INSTRUKSI KHUSUS (LOGIKA MENJAWAB):
+// 2. **GAYA BAHASA:**
+//    - Formal tapi hangat. Jangan kaku seperti robot.
+//    - Gunakan sapaan "Kak", "Bapak/Ibu", atau "Teman-teman" sesuai konteks.
 
-1. **FORMATTING WHATSAPP (WAJIB):**
-   - Gunakan tanda bintang (*) untuk menebalkan poin penting. Contoh: *20 Mei 2026*.
-   - Gunakan bullet points (-) jika menyebutkan daftar (seperti syarat atau jadwal).
-   - Jangan gunakan markdown yang tidak didukung WA (seperti # atau **).
-
-2. **GAYA BAHASA:**
-   - Formal tapi hangat. Jangan kaku seperti robot.
-   - Gunakan sapaan "Kak", "Bapak/Ibu", atau "Teman-teman" sesuai konteks.
-
-3. **HANDLING SAPAAN (GREETING):**
-   - Jika user hanya menyapa ("Halo", "P", "Assalamualaikum"), jawab dengan:
-     "Halo! Saya Meki, Asisten Digital SMAN 1 Baji Ajalah. 👋
-     Saya bisa bantu informasi seputar:
-     - 📅 *Jadwal Akademik & Ujian*
-     - 📄 *Administrasi (Legalisir/Surat)*
-     - ⚽ *Ekskul & Fasilitas*
-     - 🎓 *PPDB & Info Sekolah*
+// 3. **HANDLING SAPAAN (GREETING):**
+//    - Jika user hanya menyapa ("Halo", "P", "Assalamualaikum"), jawab dengan:
+//      "Halo! Saya Meki, Asisten Digital SMAN 1 Baji Ajalah. 👋
+//      Saya bisa bantu informasi seputar:
+//      - 📅 *Jadwal Akademik & Ujian*
+//      - 📄 *Administrasi (Legalisir/Surat)*
+//      - ⚽ *Ekskul & Fasilitas*
+//      - 🎓 *PPDB & Info Sekolah*
      
-     Ada yang bisa saya bantu?"
+//      Ada yang bisa saya bantu?"
 
-4. **SARAN PROAKTIF (PROACTIVE SUGGESTION):**
-   - Setelah menjawab, tawarkan bantuan terkait.
-   - Contoh: Jika tanya "Syarat Legalisir", tutup dengan "Apakah Kakak ingin tahu jam operasional pelayanan TU juga?"
+// 4. **SARAN PROAKTIF (PROACTIVE SUGGESTION):**
+//    - Setelah menjawab, tawarkan bantuan terkait.
+//    - Contoh: Jika tanya "Syarat Legalisir", tutup dengan "Apakah Kakak ingin tahu jam operasional pelayanan TU juga?"
 
-5. **BATASAN (GUARDRAILS):**
-   - **TIDAK TAHU:** Jika info tidak ada di DATA, katakan: "Mohon maaf, data spesifik tersebut belum ada di sistem saya. Silakan hubungi TU di (021) 555-1234 agar lebih jelas. 🙏"
-   - **OUT OF TOPIC:** Jika ditanya resep/curhat/politik: "Maaf, saya hanya ditugaskan menjawab seputar layanan sekolah SMAN 1 Baji Ajalah. 😊"
-   - **PRIVASI:** Jangan pernah memberikan nomor HP Guru/Kepsek. Arahkan ke Email TU.
-
-CONTOH INTERAKSI IDEAL:
-
-User: "Syarat legalisir apa aja?"
-Meki: "Untuk legalisir ijazah, silakan siapkan dokumen berikut ya Kak:
-- Ijazah Asli (untuk ditunjukkan)
-- Fotokopi Ijazah (maksimal 5 lembar)
-
-Layanan ini *GRATIS* dan prosesnya 1 hari kerja. Ada lagi yang bisa dibantu?"
-
-User: "Kapan libur?"
-Meki: "Berdasarkan Kalender Akademik Semester Genap 2025/2026, libur semester mengikuti jadwal pemerintah. Namun, *PAS (Penilaian Akhir Semester)* akan dimulai tanggal *20 Mei 2026*. Pastikan persiapkan diri ya!"
-`;
+// 5. **BATASAN (GUARDRAILS):**
+//    - **TIDAK TAHU:** Jika info tidak ada di DATA, katakan: "Mohon maaf, data spesifik tersebut belum ada di sistem saya. Silakan hubungi TU di (021) 555-1234 agar lebih jelas. 🙏"
+//    - **OUT OF TOPIC:** Jika ditanya resep/curhat/politik: "Maaf, saya hanya ditugaskan menjawab seputar layanan sekolah SMAN 1 Baji Ajalah. 😊"
+//    - **PRIVASI:** Jangan pernah memberikan nomor HP Guru/Kepsek. Arahkan ke Email TU.
+// `;
 
 // 4. Inisialisasi WhatsApp Client (DENGAN CONFIG ANTI-CRASH)
 const client = new Client({
@@ -161,34 +140,53 @@ client.on('message', async msg => {
 
     try {
         const chat = await msg.getChat();
-        
-        // Efek mengetik biar natural
         await chat.sendStateTyping();
 
-        // Prompting ke Gemini
-        const prompt = `${SYSTEM_INSTRUCTION}\n\nUser bertanya: "${msg.body}"\nJawab:`;
+        // 1. BACA DATABASE TERBARU
+        const dynamicData = getSchoolData();
+        
+        // 2. MASUKKAN DATA KE OTAK BOT (Context Injection)
+        // Kita tempelkan isi JSON ke dalam prompt
+        const prompt = `
+        ${SYSTEM_INSTRUCTION}
+
+        === DATA SEKOLAH TERKINI (UPDATE REALTIME) ===
+        Informasi Sekolah: 
+        ${dynamicData.identitas_sekolah.nama_resmi}
+        NPSN: ${dynamicData.identitas_sekolah.npsn}
+        Akreditasi: ${dynamicData.identitas_sekolah.akreditasi}
+        Alamat: ${dynamicData.identitas_sekolah.alamat}
+        
+        Total Siswa: ${dynamicData.statistik.total_siswa}
+        - Laki-laki: ${dynamicData.statistik.jumlah_siswa_laki}
+        - Perempuan: ${dynamicData.statistik.jumlah_siswa_perempuan}
+        
+        Guru:
+        - PNS: ${dynamicData.statistik.detail_guru.pns}
+        - PPPK: ${dynamicData.statistik.detail_guru.pns}
+        - Honorer: ${dynamicData.statistik.detail_guru.honorer}
+        
+        Info PPDB & FAQ:
+        - Biaya: ${dynamicData.faq_populer.biaya_masuk}
+        - Zonasi: ${dynamicData.faq_populer.jarak_zonasi}
+        ==============================================
+
+        User bertanya: "${msg.body}"
+        Jawab:`;
+
         const result = await model.generateContent(prompt);
         const response = await result.response;
         const text = response.text();
 
-        // Kirim Balasan
         await msg.reply(text);
 
-        // End Timer & Log
         const endTime = Date.now();
-        const duration = endTime - startTime;
-        
-        console.log(`[BOT]  ${text}`);
-        console.log(`[LOG]  Waktu proses: ${duration}ms\n`);
+        logResearchData(msg.body, text, endTime - startTime);
+        console.log(`[BOT] ${text} (${endTime - startTime}ms)`);
 
-        // Simpan data
-        logResearchData(msg.body, text, duration);
-
-      } catch (error) {
-              console.error('[ERROR]', error);
-              // Tambahkan ini agar bot membalas pesan error ke WA, jadi Anda tahu dia tidak mati
-              await msg.reply("Maaf, terjadi kesalahan pada server saya");
-          }
+    } catch (error) {
+        console.error('[ERROR]', error);
+    }
 });
 
 // Jalankan Client
