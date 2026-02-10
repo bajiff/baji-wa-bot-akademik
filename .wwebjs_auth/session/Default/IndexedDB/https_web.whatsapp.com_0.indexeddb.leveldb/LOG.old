@@ -1,66 +1,16 @@
-2026/02/07-13:39:12.438 3092 Reusing MANIFEST /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/02/07-13:39:12.439 3092 Recovering log #883
-2026/02/07-13:39:12.573 3092 Reusing old log /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000883.log 
-2026/02/07-13:39:16.615 3094 Level-0 table #892: started
-2026/02/07-13:39:16.658 3094 Level-0 table #892: 1090808 bytes OK
-2026/02/07-13:39:16.664 3094 Delete type=0 #883
-2026/02/07-13:39:17.496 3094 Compacting 1@1 + 5@2 files
-2026/02/07-13:39:17.594 3094 Generated table #893@1: 71670 keys, 2213725 bytes
-2026/02/07-13:39:17.690 3094 Generated table #894@1: 60881 keys, 2221130 bytes
-2026/02/07-13:39:17.711 3094 Generated table #895@1: 2700 keys, 2165070 bytes
-2026/02/07-13:39:17.767 3094 Generated table #896@1: 15984 keys, 2213823 bytes
-2026/02/07-13:39:17.810 3094 Generated table #897@1: 20370 keys, 1127925 bytes
-2026/02/07-13:39:17.810 3094 Compacted 1@1 + 5@2 files => 9941673 bytes
-2026/02/07-13:39:17.816 3094 compacted to: files[ 0 0 5 0 0 0 0 ]
-2026/02/07-13:39:55.774 3099 Level-0 table #899: started
-2026/02/07-13:39:55.810 3099 Level-0 table #899: 1089130 bytes OK
-2026/02/07-13:39:55.817 3099 Delete type=2 #888
-2026/02/07-13:39:55.817 3099 Delete type=2 #887
-2026/02/07-13:39:55.817 3099 Delete type=2 #886
-2026/02/07-13:39:55.817 3099 Delete type=2 #889
-2026/02/07-13:39:55.817 3099 Delete type=2 #885
-2026/02/07-13:39:55.817 3099 Delete type=2 #892
-2026/02/07-13:39:55.817 3099 Delete type=0 #891
-2026/02/07-13:39:56.824 3099 Compacting 1@1 + 5@2 files
-2026/02/07-13:39:56.953 3099 Generated table #900@1: 65834 keys, 2205563 bytes
-2026/02/07-13:39:57.099 3099 Generated table #901@1: 82879 keys, 2242615 bytes
-2026/02/07-13:39:57.145 3099 Generated table #902@1: 3491 keys, 2164389 bytes
-2026/02/07-13:39:57.215 3099 Generated table #903@1: 11213 keys, 2189532 bytes
-2026/02/07-13:39:57.286 3099 Generated table #904@1: 25725 keys, 1623604 bytes
-2026/02/07-13:39:57.286 3099 Compacted 1@1 + 5@2 files => 10425703 bytes
-2026/02/07-13:39:57.292 3099 compacted to: files[ 0 0 5 0 0 0 0 ]
-2026/02/07-13:39:57.293 3099 Delete type=2 #894
-2026/02/07-13:39:57.293 3099 Delete type=2 #897
-2026/02/07-13:39:57.293 3099 Delete type=2 #895
-2026/02/07-13:39:57.293 3099 Delete type=2 #896
-2026/02/07-13:39:57.293 3099 Delete type=2 #899
-2026/02/07-13:39:57.293 3099 Delete type=2 #893
-2026/02/07-13:40:18.317 3099 Level-0 table #906: started
-2026/02/07-13:40:18.350 3099 Level-0 table #906: 937169 bytes OK
-2026/02/07-13:40:18.356 3099 Delete type=0 #898
-2026/02/07-13:40:19.376 3094 Compacting 1@1 + 5@2 files
-2026/02/07-13:40:19.483 3094 Generated table #907@1: 60381 keys, 2197604 bytes
-2026/02/07-13:40:19.623 3094 Generated table #908@1: 94674 keys, 2249749 bytes
-2026/02/07-13:40:19.661 3094 Generated table #909@1: 10996 keys, 2171531 bytes
-2026/02/07-13:40:19.695 3094 Generated table #910@1: 7330 keys, 2169721 bytes
-2026/02/07-13:40:19.764 3094 Generated table #911@1: 27773 keys, 1997497 bytes
-2026/02/07-13:40:19.764 3094 Compacted 1@1 + 5@2 files => 10786102 bytes
-2026/02/07-13:40:19.770 3094 compacted to: files[ 0 0 5 0 0 0 0 ]
-2026/02/07-13:40:19.771 3094 Delete type=2 #906
-2026/02/07-13:40:19.771 3094 Delete type=2 #902
-2026/02/07-13:40:19.771 3094 Delete type=2 #904
-2026/02/07-13:40:19.771 3094 Delete type=2 #900
-2026/02/07-13:40:19.771 3094 Delete type=2 #903
-2026/02/07-13:40:19.771 3094 Delete type=2 #901
-2026/02/07-13:40:48.309 3099 Level-0 table #913: started
-2026/02/07-13:40:48.363 3099 Level-0 table #913: 1026038 bytes OK
-2026/02/07-13:40:48.371 3099 Delete type=0 #905
-2026/02/07-13:40:49.363 3099 Compacting 1@1 + 2@2 files
-2026/02/07-13:40:49.477 3099 Generated table #914@1: 54346 keys, 2192070 bytes
-2026/02/07-13:40:49.671 3099 Generated table #915@1: 102205 keys, 2253544 bytes
-2026/02/07-13:40:49.696 3099 Generated table #916@1: 15877 keys, 481872 bytes
-2026/02/07-13:40:49.696 3099 Compacted 1@1 + 2@2 files => 4927486 bytes
-2026/02/07-13:40:49.702 3099 compacted to: files[ 0 0 6 0 0 0 0 ]
-2026/02/07-13:40:49.702 3099 Delete type=2 #907
-2026/02/07-13:40:49.702 3099 Delete type=2 #908
-2026/02/07-13:40:49.702 3099 Delete type=2 #913
+2026/02/10-21:40:06.318 80ac Reusing MANIFEST /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/10-21:40:06.321 80ac Recovering log #1283
+2026/02/10-21:40:06.390 80ac Reusing old log /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/001283.log 
+2026/02/10-21:40:14.599 80ae Level-0 table #1290: started
+2026/02/10-21:40:14.642 80ae Level-0 table #1290: 1367867 bytes OK
+2026/02/10-21:40:14.654 80ae Delete type=0 #1283
+2026/02/10-21:40:14.734 80ae Compacting 1@1 + 3@2 files
+2026/02/10-21:40:14.823 80ae Generated table #1291@1: 47733 keys, 2214814 bytes
+2026/02/10-21:40:14.858 80ae Generated table #1292@1: 15882 keys, 2184810 bytes
+2026/02/10-21:40:14.910 80ae Generated table #1293@1: 71079 keys, 1836760 bytes
+2026/02/10-21:40:14.910 80ae Compacted 1@1 + 3@2 files => 6236384 bytes
+2026/02/10-21:40:14.916 80ae compacted to: files[ 0 0 3 0 0 0 0 ]
+2026/02/10-21:40:14.916 80ae Delete type=2 #1287
+2026/02/10-21:40:14.916 80ae Delete type=2 #1290
+2026/02/10-21:40:14.916 80ae Delete type=2 #1286
+2026/02/10-21:40:14.916 80ae Delete type=2 #1285

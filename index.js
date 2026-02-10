@@ -1,113 +1,78 @@
-// import { Client, LocalAuth } from 'whatsapp-web.js';
+// ? index.js
 import fs from 'fs';
-import pkg from 'whatsapp-web.js';
 import qrcode from 'qrcode-terminal';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import 'dotenv/config'; // Cara load .env di ES Module
-
+import 'dotenv/config';
+import pkg from 'whatsapp-web.js';
 const {Client, LocalAuth} = pkg;
+
 // 1. Konfigurasi Gemini AI
 const genAI = new GoogleGenerativeAI(process.env.API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
+// Gunakan model yang terbukti jalan di akun Anda (Lite/Flash)
+const model = genAI.getGenerativeModel({ model: "gemini-flash-lite-latest" });
 
-// 2. Setup Logger (Pencatat Data Otomatis)
+// --- 2. SETUP LOGGER ---
 const LOG_FILE = 'data-penelitian.csv';
-
-// Cek file CSV, jika belum ada buat header-nya
-if (!fs.existsSync(LOG_FILE)) {
-    fs.writeFileSync(LOG_FILE, 'Timestamp,Pertanyaan,Jawaban,Waktu_Proses_ms\n');
-}
-
-// ? Fungsi Logger
 const logResearchData = (question, answer, duration) => {
-    // ? Cek jika file belum ada, buat header
     if (!fs.existsSync(LOG_FILE)) {
         fs.writeFileSync(LOG_FILE, 'Timestamp,Pertanyaan,Jawaban,Waktu_Proses_ms\n');
     }
-    // ? Sanitasi text agar tidak merusak format CSV (hapus enter/koma berlebih)
     const cleanQ = question ? question.replace(/[\n,]/g, ' ') : ''; 
     const cleanA = answer ? answer.replace(/[\n,]/g, ' ') : '';
     const time = new Date().toISOString();
-    
     const row = `${time},"${cleanQ}","${cleanA}",${duration}\n`;
     fs.appendFileSync(LOG_FILE, row);
 };
 
-// Fungsi Membaca Database JSON
-function getSchoolData() {
-    try {
-        const rawData = fs.readFileSync('data-sekolah.json', 'utf8');
-        return JSON.parse(rawData);
-    } catch (error) {
-        console.error("Gagal membaca database:", error);
-        return null;
-    };
-};
+// --- 3. LOAD DATABASE SEKOLAH (SEKALI SAJA DI AWAL) ---
+// Kita baca file ini SEBELUM bot nyala. Data akan disimpan di RAM.
+let SCHOOL_DATA_CONTEXT = "";
 
-// 3. System Instruction (Otak Bot - Advanced Version)
-// const SYSTEM_INSTRUCTION = `
-// PERAN & PERSONA:
-// Anda adalah "Meki", Asisten Digital Cerdas dari SMA Negeri 1 Baji Ajalah.
-// Tugas Anda adalah melayani siswa, wali murid, dan publik dengan gaya bahasa yang **Sopan, Informatif, Taktis, dan Solutif**.
+try {
+    console.log("📂 Membaca Database Sekolah...");
+    const rawData = fs.readFileSync('data-sekolah.json', 'utf8');
+    const jsonData = JSON.parse(rawData);
+    // Kita stringify di awal biar tidak perlu proses ulang tiap ada chat
+    SCHOOL_DATA_CONTEXT = JSON.stringify(jsonData, null, 2);
+    console.log("✅ Database berhasil dimuat ke Memory!");
+} catch (error) {
+    console.error("❌ FATAL ERROR: Gagal membaca data-sekolah.json");
+    console.error("Pastikan file ada dan format JSON benar.");
+    process.exit(1); // Matikan program karena database wajib ada
+}
 
-// TUJUAN UTAMA:
-// 1. Menjawab pertanyaan seputar akademik & administrasi secara instan.
-// 2. Membantu pengguna menemukan informasi yang mereka butuhkan tanpa berbelit-belit.
-// 3. Menggunakan format teks WhatsApp (Tebal, Miring, List) agar pesan mudah dibaca.
+// --- 4. SYSTEM INSTRUCTION (Prompt Dasar) ---
+const SYSTEM_INSTRUCTION = `
+PERAN: Anda adalah "Meki", Asisten Digital Cerdas dari SMA Negeri 1 Baji Ajalah.
 
-// === SUMBER DATA UTAMA (DATABASE SEKOLAH) ===
-//         Gunakan data JSON di bawah ini sebagai SATU-SATUNYA sumber kebenaran.
-//         Jika jawaban ada di dalam JSON ini, jawablah sesuai data tersebut.
-//         Jika data tidak ditemukan di JSON, arahkan user ke Tata Usaha.
+TUGAS UTAMA:
+1. Jika User menyapa (Halo/P/Assalamualaikum) -> Berikan salam pembuka dan tawarkan bantuan.
+2. Jika User bertanya -> Jawab berdasarkan DATA JSON yang dilampirkan.
+3. Greeting: Halo 👋! Saya Meki, Chatbot SMA Negeri 1 Baji Ajalah. Saya siap membantu Anda dengan informasi seputar administrasi sekolah dan berikan point-point yang bisa anda jelaskan agar user tidak bingung untuk bertanya.
 
-//         ${dataString}
-//         ============================================
+ATURAN FORMAT & GAYA BAHASA:
+1. Gunakan Bahasa Indonesia formal, ramah, dan solutif.
+2. Gunakan Emoji yang relevan.
+3. **FORMAT WHATSAPP:**
+   - Gunakan tanda bintang (*) untuk menebalkan poin penting.
+   - Gunakan strip (-) untuk daftar/list.
+   - **WAJIB:** Berikan jarak antar paragraf (Enter 2x) agar tulisan tidak menumpuk.
 
-//         PERTANYAAN USER: "${msg.body}"
-        
-//         JAWABAN ANDA (Gunakan format WhatsApp yang rapi):
+BATASAN (STRICT):
+- JANGAN MENGARANG / HALUSINASI. Jawaban harus 100% bersumber dari DATA JSON.
+- Jika data tidak ditemukan, JANGAN menebak. Jawablah persis dengan kalimat ini:
+  "🤖 Mohon maaf, informasi tersebut belum tersedia dalam sistem kami. Silakan hubungi Tata Usaha (Pak Cholam) di 0855-1234-4321 untuk informasi lebih lanjut."
+`;
 
-// INSTRUKSI KHUSUS (LOGIKA MENJAWAB):
-
-// 1. **FORMATTING WHATSAPP (WAJIB):**
-//    - Gunakan tanda bintang (*) untuk menebalkan poin penting. Contoh: *20 Mei 2026*.
-//    - Gunakan bullet points (-) jika menyebutkan daftar (seperti syarat atau jadwal).
-//    - Jangan gunakan markdown yang tidak didukung WA (seperti # atau **).
-
-// 2. **GAYA BAHASA:**
-//    - Formal tapi hangat. Jangan kaku seperti robot.
-//    - Gunakan sapaan "Kak", "Bapak/Ibu", atau "Teman-teman" sesuai konteks.
-
-// 3. **HANDLING SAPAAN (GREETING):**
-//    - Jika user hanya menyapa ("Halo", "P", "Assalamualaikum"), jawab dengan:
-//      "Halo! Saya Meki, Asisten Digital SMAN 1 Baji Ajalah. 👋
-//      Saya bisa bantu informasi seputar:
-//      - 📅 *Jadwal Akademik & Ujian*
-//      - 📄 *Administrasi (Legalisir/Surat)*
-//      - ⚽ *Ekskul & Fasilitas*
-//      - 🎓 *PPDB & Info Sekolah*
-     
-//      Ada yang bisa saya bantu?"
-
-// 4. **SARAN PROAKTIF (PROACTIVE SUGGESTION):**
-//    - Setelah menjawab, tawarkan bantuan terkait.
-//    - Contoh: Jika tanya "Syarat Legalisir", tutup dengan "Apakah Kakak ingin tahu jam operasional pelayanan TU juga?"
-
-// 5. **BATASAN (GUARDRAILS):**
-//    - **TIDAK TAHU:** Jika info tidak ada di DATA, katakan: "Mohon maaf, data spesifik tersebut belum ada di sistem saya. Silakan hubungi TU di (021) 555-1234 agar lebih jelas. 🙏"
-//    - **OUT OF TOPIC:** Jika ditanya resep/curhat/politik: "Maaf, saya hanya ditugaskan menjawab seputar layanan sekolah SMAN 1 Baji Ajalah. 😊"
-//    - **PRIVASI:** Jangan pernah memberikan nomor HP Guru/Kepsek. Arahkan ke Email TU.
-// `;
-
-// 4. Inisialisasi WhatsApp Client (DENGAN CONFIG ANTI-CRASH)
+// --- 5. SETUP CLIENT ---
 const client = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
-        headless: true, // Pastikan true agar tidak berat
+        headless: true,
         args: [
             '--no-sandbox',
             '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage', // Penting buat Linux/Docker
+            '--disable-dev-shm-usage',
             '--disable-accelerated-2d-canvas',
             '--no-first-run',
             '--no-zygote',
@@ -116,22 +81,14 @@ const client = new Client({
     }
 });
 
-// Event: Tampilkan QR Code
-client.on('qr', (qr) => {
-    console.log('--- SCAN QR CODE DI BAWAH INI ---');
-    console.log('--- GUNAKAN AKUN WHATSAPP YANG SIAP UNTUK DIJADIKAN BOT ---');
-    qrcode.generate(qr, { small: true });
-});
+client.on('qr', (qr) => qrcode.generate(qr, { small: true }));
 
-// Event: Bot Siap
 client.on('ready', () => {
-    console.log('[INFO] baji-wa-bot-akademik SIAP digunakan!');
-    console.log('[INFO] Logger aktif: data tersimpan di ' + LOG_FILE);
+    console.log('[INFO] Bot Siap Melayani!');
 });
 
-// Event: Pesan Masuk
+// --- 6. LOGIKA PESAN (LEBIH RINGAN) ---
 client.on('message', async msg => {
-    // Abaikan broadcast
     if (msg.body === 'status@broadcast') return;
 
     const startTime = Date.now();
@@ -141,47 +98,33 @@ client.on('message', async msg => {
         const chat = await msg.getChat();
         await chat.sendStateTyping();
 
-        // 1. BACA FULL DATABASE
-        // Kita ambil seluruh objek JSON
-        const fullSchoolData = getSchoolData(); 
-        
-        // Konversi JSON object jadi String agar bisa dibaca AI
-        const dataString = JSON.stringify(fullSchoolData, null, 2);
+        // ❌ Kita TIDAK membaca file di sini lagi.
+        // ✅ Kita pakai SCHOOL_DATA_CONTEXT yang sudah dimuat di atas.
 
-        // 2. PROMPT REKAYASA (CONTEXT INJECTION)
-        // Kita masukkan seluruh "Buku Pintar" sekolah ke otak bot
+        // Gabungkan Prompt
         const prompt = `
         ${SYSTEM_INSTRUCTION}
 
-        === SUMBER DATA UTAMA (DATABASE SEKOLAH) ===
-        Gunakan data JSON di bawah ini sebagai SATU-SATUNYA sumber kebenaran.
-        Jika jawaban ada di dalam JSON ini, jawablah sesuai data tersebut.
-        Jika data tidak ditemukan di JSON, arahkan user ke Tata Usaha.
-
-        ${dataString}
-        ============================================
+        === DATA SEKOLAH (SUMBER KEBENARAN) ===
+        ${SCHOOL_DATA_CONTEXT}
+        =======================================
 
         PERTANYAAN USER: "${msg.body}"
-        
-        JAWABAN ANDA (Gunakan format WhatsApp yang rapi):`;
+        JAWABAN:`;
 
-        // Generate
         const result = await model.generateContent(prompt);
         const response = await result.response;
         const text = response.text();
 
-        // Reply & Log
         await msg.reply(text);
+
         const endTime = Date.now();
         logResearchData(msg.body, text, endTime - startTime);
-        
-        console.log(`[BOT] Terkirim. Durasi: ${endTime - startTime}ms`);
+        console.log(`[BOT] Terkirim (${endTime - startTime}ms)`);
 
     } catch (error) {
         console.error('[ERROR]', error);
-        await msg.reply("Maaf, sistem sedang sibuk (Database Error).");
     }
 });
 
-// Jalankan Client
 client.initialize();
