@@ -1,3 +1,6 @@
-2026/02/10-21:41:37.289 831e Reusing MANIFEST /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/Local Storage/leveldb/MANIFEST-000001
-2026/02/10-21:41:37.299 831e Recovering log #19
-2026/02/10-21:41:37.318 831e Reusing old log /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-akademik/.wwebjs_auth/session/Default/Local Storage/leveldb/000019.log 
+2026/02/12-13:25:45.794 6941 Reusing MANIFEST /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-ppdb/.wwebjs_auth/session/Default/Local Storage/leveldb/MANIFEST-000001
+2026/02/12-13:25:45.799 6941 Recovering log #23
+2026/02/12-13:25:45.799 6941 Reusing old log /home/bajilinux/Documents/Kuliah/S1 TI23C/Mata Kuliah/Semester 5/Metode Penelitian/Pekan-12-Tugas_Individu-Chatbot_WhatsApp/baji-wa-bot-ppdb/.wwebjs_auth/session/Default/Local Storage/leveldb/000023.log 
+2026/02/12-13:27:46.425 6943 Level-0 table #27: started
+2026/02/12-13:27:46.434 6943 Level-0 table #27: 11694 bytes OK
+2026/02/12-13:27:46.441 6943 Delete type=0 #23
